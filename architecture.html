@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture | Lucent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #070d19;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #0f1c32 0%, #070d19 70%);
+            --surface: rgba(15, 25, 48, 0.7);
+            --border-color: rgba(56, 189, 248, 0.15);
+            --border-hover: rgba(56, 189, 248, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --cyan-glow: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        header {
+            width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+        .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-hover); }
+        .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text-main); text-transform: uppercase; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-link:hover, .nav-link.active { color: var(--cyan-glow); }
+        main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; flex-grow: 1; }
+        h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; margin-bottom: 1rem; }
+        .page-desc { color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; }
+        .grid-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+        .spec-card { background: var(--surface); border: 1px solid var(--border-color); padding: 2.25rem; border-radius: 8px; }
+        .spec-title { font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; color: var(--cyan-glow); margin-bottom: 1rem; text-transform: uppercase; }
+        .spec-text { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+        footer { width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted); }
+        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-main); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand">
+            <img src="lucent-logo.png" alt="Lucent Logo" class="brand-logo">
+            <span class="brand-name">Lucent</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="architecture.html" class="nav-link active">Architecture</a>
+            <a href="leadership.html" class="nav-link">Leadership</a>
+        </nav>
+    </header>
+    <main>
+        <h1>System Architecture</h1>
+        <p class="page-desc">Comprehensive overview of Lucent's institutional engineering standards.</p>
+        <div class="grid-specs">
+            <div class="spec-card">
+                <div class="spec-title">01 / Fault-Tolerant Cores</div>
+                <p class="spec-text">Engineered for 99.999% uptime with autonomous self-healing microservices and redundant cluster states.</p>
+            </div>
+            <div class="spec-card">
+                <div class="spec-title">02 / Secure Enclaves</div>
+                <p class="spec-text">Cryptographically isolated data pipelines ensuring zero-trust security across all institutional layers.</p>
+            </div>
+            <div class="spec-card">
+                <div class="spec-title">03 / High-Throughput Engines</div>
+                <p class="spec-text">Optimized memory management and parallelized execution threads built for massive enterprise workloads.</p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div>© 2026 Lucent. All rights reserved.</div>
+        <div class="founders">Akhil Karthikeya • Charish Roshan</div>
+    </footer>
+</body>
+</html>
