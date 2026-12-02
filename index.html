@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lucent | Institutional-Grade Technology Infrastructure</title>
-    <meta name="description" content="Lucent is an elite institutional-grade technology firm engineering high-performance software, intelligent systems, and foundational digital infrastructure.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,322 +18,62 @@
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --cyan-glow: #38bdf8;
-            --cyan-dim: rgba(56, 189, 248, 0.12);
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: var(--bg-base);
             background-image: var(--bg-gradient);
             color: var(--text-main);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
         }
-
-        /* Luminous ambient lighting effects */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -20vh;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70vw;
-            height: 40vh;
-            background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Technical grid lines */
-        body::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 80px 80px;
-            z-index: -2;
-            pointer-events: none;
-        }
-
         header {
-            width: 100%;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 2.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            text-decoration: none;
-        }
-
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid var(--border-hover);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-        }
-
-        .brand-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            color: var(--text-main);
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-link {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--cyan-glow);
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.4rem 1rem;
-            background: var(--surface);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-hover);
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--cyan-glow);
-            letter-spacing: 0.08em;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
-        }
-
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            background-color: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #10b981;
-            animation: pulse 2s infinite;
-        }
-
-        main {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .hero-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--cyan-glow);
-            text-transform: uppercase;
-            letter-spacing: 0.25em;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        h1 {
-            font-size: clamp(2.75rem, 6vw, 5rem);
-            font-weight: 600;
-            line-height: 1.05;
-            letter-spacing: -0.035em;
-            margin-bottom: 1.75rem;
-            color: var(--text-main);
-        }
-
-        h1 span {
-            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 400;
-        }
-
-        .hero-desc {
-            font-size: clamp(1.05rem, 2vw, 1.35rem);
-            color: var(--text-muted);
-            line-height: 1.7;
-            max-width: 720px;
-            margin-bottom: 4rem;
-            font-weight: 300;
-        }
-
-        .grid-specs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.75rem;
-            border-top: 1px solid var(--border-color);
-            padding-top: 3.5rem;
-        }
-
-        .spec-card {
-            background: var(--surface);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            padding: 2.25rem;
-            border-radius: 8px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .spec-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .spec-card:hover {
-            border-color: var(--border-hover);
-            background: var(--surface-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(56, 189, 248, 0.08);
-        }
-
-        .spec-card:hover::before {
-            opacity: 1;
-        }
-
-        .spec-title {
-            font-size: 0.85rem;
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--cyan-glow);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            margin-bottom: 1rem;
-        }
-
-        .spec-text {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-            font-weight: 300;
-        }
-
-        footer {
-            width: 100%;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 2.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .founders {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            color: var(--text-main);
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        @media (max-width: 768px) {
-            header, footer {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-            .nav-links {
-                display: none;
-            }
-        }
+        .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+        .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-hover); }
+        .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text-main); text-transform: uppercase; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-link:hover, .nav-link.active { color: var(--cyan-glow); }
+        main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; flex-grow: 1; }
+        .hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--cyan-glow); text-transform: uppercase; letter-spacing: 0.25em; margin-bottom: 1.5rem; }
+        h1 { font-size: clamp(2.75rem, 6vw, 5rem); font-weight: 600; line-height: 1.05; margin-bottom: 1.75rem; }
+        h1 span { background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-desc { font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--text-muted); line-height: 1.7; max-width: 720px; margin-bottom: 3rem; font-weight: 300; }
+        .btn { display: inline-flex; align-items: center; padding: 0.85rem 1.75rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-hover); color: var(--cyan-glow); border-radius: 4px; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+        .btn:hover { background: rgba(56, 189, 248, 0.2); }
+        footer { width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted); }
+        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-main); }
     </style>
 </head>
 <body>
-
     <header>
-        <a href="#" class="brand">
+        <a href="index.html" class="brand">
             <img src="lucent-logo.png" alt="Lucent Logo" class="brand-logo">
             <span class="brand-name">Lucent</span>
         </a>
-        <div class="nav-links">
-            <a href="#architecture" class="nav-link">Architecture</a>
-            <a href="#infrastructure" class="nav-link">Infrastructure</a>
-            <a href="#vision" class="nav-link">Vision</a>
-        </div>
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            SYSTEMS ONLINE
-        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="architecture.html" class="nav-link">Architecture</a>
+            <a href="leadership.html" class="nav-link">Leadership</a>
+        </nav>
     </header>
-
     <main>
         <div class="hero-tag">// Institutional-Grade Technology Firm</div>
         <h1>Engineering <span>permanence</span> at scale.</h1>
         <p class="hero-desc">
-            Lucent constructs high-performance software, intelligent systems, and mission-critical digital infrastructure designed for uncompromising durability, cryptographic security, and multi-year precision.
+            Lucent constructs high-performance software, intelligent systems, and mission-critical digital infrastructure designed for uncompromising durability and cryptographic precision.
         </p>
-
-        <div class="grid-specs" id="architecture">
-            <div class="spec-card">
-                <div class="spec-title">01 / Systems Architecture</div>
-                <p class="spec-text">Constructing fault-tolerant, high-throughput software engines built on strict principles of structural clarity and hardware-level optimization.</p>
-            </div>
-            <div class="spec-card" id="infrastructure">
-                <div class="spec-title">02 / Digital Infrastructure</div>
-                <p class="spec-text">Establishing robust, secure technological backbones engineered to withstand high-load institutional operations and distributed workloads.</p>
-            </div>
-            <div class="spec-card" id="vision">
-                <div class="spec-title">03 / Long-Horizon Vision</div>
-                <p class="spec-text">Operating with permanent durability in mind, prioritizing deep architectural integrity and elite execution over ephemeral market trends.</p>
-            </div>
-        </div>
+        <a href="architecture.html" class="btn">Explore Architecture →</a>
     </main>
-
     <footer>
         <div>© 2026 Lucent. All rights reserved.</div>
         <div class="founders">Akhil Karthikeya • Charish Roshan — Co-Founders & Co-CEOs</div>
     </footer>
-
 </body>
 </html>
