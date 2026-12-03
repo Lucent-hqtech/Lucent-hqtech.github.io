@@ -9,14 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #070d19;
-            --bg-gradient: radial-gradient(circle at 50% 0%, #0f1c32 0%, #070d19 70%);
-            --surface: rgba(15, 25, 48, 0.7);
-            --border-color: rgba(56, 189, 248, 0.15);
-            --border-hover: rgba(56, 189, 248, 0.4);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --cyan-glow: #38bdf8;
+            --bg-base: #f8fafc;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #e0f2fe 0%, #f8fafc 65%);
+            --surface: #ffffff;
+            --surface-subtle: #f1f5f9;
+            --border-color: #e2e8f0;
+            --border-hover: #0284c7;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-primary: #0284c7;
+            --accent-amber: #b45309;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -28,27 +31,67 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            line-height: 1.6;
         }
         header {
-            width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem;
+            width: 100%; max-width: 1300px; margin: 0 auto; padding: 2rem;
             display: flex; justify-content: space-between; align-items: center;
         }
         .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
-        .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-hover); }
+        .brand-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color); }
         .brand-name { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2em; color: var(--text-main); text-transform: uppercase; }
         .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
-        .nav-link:hover, .nav-link.active { color: var(--cyan-glow); }
-        main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; flex-grow: 1; }
-        h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; margin-bottom: 1rem; }
-        .page-desc { color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; }
-        .grid-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
-        .spec-card { background: var(--surface); border: 1px solid var(--border-color); padding: 2.25rem; border-radius: 8px; }
-        .spec-title { font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; color: var(--cyan-glow); margin-bottom: 0.5rem; text-transform: uppercase; }
-        .role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; }
-        .spec-text { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
-        footer { width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted); }
-        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #d97706; letter-spacing: 0.04em; }
+        .nav-link { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        .nav-link:hover, .nav-link.active { color: var(--accent-primary); font-weight: 600; }
+
+        main { width: 100%; max-width: 1150px; margin: 0 auto; padding: 3rem 2rem 5rem; flex-grow: 1; }
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 500;
+            color: var(--accent-primary); text-transform: uppercase; letter-spacing: 0.12em;
+            margin-bottom: 0.75rem; display: inline-block;
+        }
+        h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; margin-bottom: 1rem; color: var(--text-main); }
+        .page-desc { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; max-width: 760px; }
+
+        .section-block { margin-bottom: 4rem; }
+        h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-main); }
+
+        .grid-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+        .leader-card {
+            background: var(--surface); border: 1px solid var(--border-color); padding: 2.5rem;
+            border-radius: 10px; box-shadow: var(--shadow-sm);
+        }
+        .leader-name { font-size: 1.45rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
+        .role {
+            font-size: 0.85rem; color: var(--accent-primary); margin-bottom: 1.25rem;
+            font-family: 'JetBrains Mono', monospace; font-weight: 500;
+        }
+        .spec-text { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.5rem; }
+        .mandate-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 1.15rem; }
+        .mandate-list li {
+            font-size: 0.88rem; color: var(--text-muted); padding: 0.35rem 0;
+        }
+        .mandate-list li strong { color: var(--text-main); font-weight: 600; }
+
+        /* Governance Principles */
+        .gov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .gov-card {
+            background: var(--surface); border: 1px solid var(--border-color); padding: 2rem;
+            border-radius: 10px; box-shadow: var(--shadow-sm);
+        }
+        .gov-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-primary);
+            text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 500;
+        }
+        .gov-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.65rem; color: var(--text-main); }
+        .gov-card p { font-size: 0.93rem; color: var(--text-muted); }
+
+        footer {
+            width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.25rem 2rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+            border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted);
+        }
+        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-amber); font-weight: 500; letter-spacing: 0.03em; }
     </style>
 </head>
 <body>
@@ -63,22 +106,70 @@
             <a href="leadership.html" class="nav-link active">Leadership</a>
         </nav>
     </header>
+
     <main>
+        <span class="eyebrow">// Institutional Governance</span>
         <h1>Executive Leadership</h1>
-        <p class="page-desc">Governed by mutual executive authority and equal co-founder parity.</p>
-        <div class="grid-specs">
-            <div class="spec-card">
-                <div class="spec-title">Akhil Karthikeya</div>
-                <div class="role">// Founder & Chief Executive Officer</div>
-                <p class="spec-text">Directing overall institutional strategy, foundational engineering, and core technological infrastructure.</p>
+        <p class="page-desc">
+            Lucent is governed by mutual executive authority and co-founder parity, ensuring technical rigor and strategic execution remain aligned across every division.
+        </p>
+
+        <section class="section-block">
+            <div class="grid-leaders">
+                <div class="leader-card">
+                    <div class="leader-name">Akhil Karthikeya</div>
+                    <div class="role">// Founder & Chief Executive Officer</div>
+                    <p class="spec-text">
+                        Directs Lucent’s overarching institutional vision, foundational system architecture, and core engineering standards. Responsible for long-term technological roadmaps and product integrity.
+                    </p>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Institutional Strategy & Systems Architecture</li>
+                        <li><strong>Oversight:</strong> Core Engineering, Security Enclaves & R&D</li>
+                    </ul>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-name">Charish Roshan</div>
+                    <div class="role">// Co-Founder & Co-Chief Executive Officer</div>
+                    <p class="spec-text">
+                        Leads executive operations, organizational scaling, and strategic enterprise partnerships. Ensures operational discipline, delivery precision, and sustainable institutional expansion.
+                    </p>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Executive Operations & Strategic Growth</li>
+                        <li><strong>Oversight:</strong> Enterprise Partnerships, Governance & Delivery</li>
+                    </ul>
+                </div>
             </div>
-            <div class="spec-card">
-                <div class="spec-title">Charish Roshan</div>
-                <div class="role">// Co-Founder & Co-Chief Executive Officer</div>
-                <p class="spec-text">Driving executive operations, strategic partnerships, and structural growth initiatives.</p>
+        </section>
+
+        <section class="section-block">
+            <h2>Governance Principles</h2>
+            <div class="gov-grid">
+                <div class="gov-card">
+                    <div class="gov-tag">01 / Co-Founder Parity</div>
+                    <h3>Unified Strategic Direction</h3>
+                    <p>
+                        Major architectural, financial, and institutional commitments are jointly ratified, preventing single-point decision bottlenecks and maintaining long-term continuity.
+                    </p>
+                </div>
+                <div class="gov-card">
+                    <div class="gov-tag">02 / Engineering Accountability</div>
+                    <h3>Technical Rigor First</h3>
+                    <p>
+                        Executive decisions are anchored in empirical benchmarks, security audits, and operational reliability rather than short-term market trends.
+                    </p>
+                </div>
+                <div class="gov-card">
+                    <div class="gov-tag">03 / Institutional Stewardship</div>
+                    <h3>Disciplined Execution</h3>
+                    <p>
+                        Lucent operates with lean overhead, clear lines of ownership, and transparent internal documentation across all technical and operational teams.
+                    </p>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
+
     <footer>
         <div>© 2026 Lucent. All rights reserved.</div>
         <div class="founders">Akhil Karthikeya (Founder and CEO) • Charish Roshan (Co-Founder and Co-CEO)</div>
