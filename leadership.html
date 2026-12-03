@@ -56,23 +56,23 @@
         .section-block { margin-bottom: 4rem; }
         h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-main); }
 
-        .grid-founders { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
-        .grid-execs { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
+        .grid-ceos { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; margin-bottom: 3rem; }
+        .grid-execs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 
         .leader-card {
-            background: var(--surface); border: 1px solid var(--border-color); padding: 2.25rem;
+            background: var(--surface); border: 1px solid var(--border-color); padding: 2.15rem;
             border-radius: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
         }
-        .leader-card.founder-tier { border-top: 3px solid var(--accent-primary); }
-        .leader-name { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
+        .leader-card.ceo-tier { border-top: 3px solid var(--accent-primary); }
+        .leader-name { font-size: 1.32rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
         .role {
-            font-size: 0.82rem; color: var(--accent-primary); margin-bottom: 1.15rem;
+            font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 1.15rem;
             font-family: 'JetBrains Mono', monospace; font-weight: 500;
         }
-        .spec-text { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.35rem; }
+        .spec-text { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1.35rem; }
         .mandate-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 1rem; }
         .mandate-list li {
-            font-size: 0.85rem; color: var(--text-muted); padding: 0.3rem 0;
+            font-size: 0.84rem; color: var(--text-muted); padding: 0.3rem 0;
         }
         .mandate-list li strong { color: var(--text-main); font-weight: 600; }
 
@@ -94,7 +94,7 @@
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
             border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted);
         }
-        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-amber); font-weight: 500; letter-spacing: 0.03em; }
+        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent-amber); font-weight: 500; letter-spacing: 0.02em; }
     </style>
 </head>
 <body>
@@ -114,13 +114,13 @@
         <span class="eyebrow">// Institutional Governance</span>
         <h1>Executive Leadership</h1>
         <p class="page-desc">
-            Lucent is led by a seven-member executive committee structured around clear functional accountability, co-founder parity, and disciplined institutional oversight.
+            Lucent is governed by a tri-CEO executive council and a seven-member leadership team structured around clear functional accountability, board alignment, and disciplined institutional oversight.
         </p>
 
         <section class="section-block">
-            <h2>Founders & Chief Executives</h2>
-            <div class="grid-founders">
-                <div class="leader-card founder-tier">
+            <h2>Office of the Chief Executive</h2>
+            <div class="grid-ceos">
+                <div class="leader-card ceo-tier">
                     <div>
                         <div class="leader-name">Akhil Karthikeya</div>
                         <div class="role">// Founder & Chief Executive Officer (CEO)</div>
@@ -134,7 +134,7 @@
                     </ul>
                 </div>
 
-                <div class="leader-card founder-tier">
+                <div class="leader-card ceo-tier">
                     <div>
                         <div class="leader-name">Charish Roshan</div>
                         <div class="role">// Co-Founder & Co-Chief Executive Officer (Co-CEO)</div>
@@ -147,24 +147,24 @@
                         <li><strong>Oversight:</strong> Strategic Partnerships & Institutional Delivery</li>
                     </ul>
                 </div>
-            </div>
 
-            <h2>Board & Executive Committee</h2>
-            <div class="grid-execs">
-                <div class="leader-card">
+                <div class="leader-card ceo-tier">
                     <div>
                         <div class="leader-name">Sharaf Vaibhav</div>
-                        <div class="role">// President of the Board of Directors & Co- CEO & CAIO</div>
+                        <div class="role">// Co-CEO, President of the Board & CAIO</div>
                         <p class="spec-text">
-                            Chairs the Board of Directors to ensure sound corporate governance while spearheading Lucent’s artificial intelligence architecture, autonomous systems, and intelligent automation strategy.
+                            Serves as Co-CEO and chairs the Board of Directors while spearheading Lucent’s artificial intelligence architecture, autonomous systems, and intelligent automation strategy.
                         </p>
                     </div>
                     <ul class="mandate-list">
-                        <li><strong>Core Focus:</strong> Board Governance & AI Systems Strategy</li>
-                        <li><strong>Oversight:</strong> Board of Directors & AI Engineering</li>
+                        <li><strong>Core Focus:</strong> Co-CEO Strategy, Board Governance & AI</li>
+                        <li><strong>Oversight:</strong> Board of Directors & AI Architecture</li>
                     </ul>
                 </div>
+            </div>
 
+            <h2>Executive Committee</h2>
+            <div class="grid-execs">
                 <div class="leader-card">
                     <div>
                         <div class="leader-name">Ritvik Purra</div>
@@ -230,7 +230,7 @@
                     <div class="gov-tag">01 / Unified Authority</div>
                     <h3>Coordinated Executive Alignment</h3>
                     <p>
-                        Board oversight, co-CEO leadership, and presidential direction operate in lockstep, ensuring strategic clarity across engineering, research, finance, and operations.
+                        Tri-CEO leadership, board oversight, and presidential direction operate in lockstep, ensuring strategic clarity across engineering, AI, research, finance, and operations.
                     </p>
                 </div>
                 <div class="gov-card">
@@ -253,7 +253,7 @@
 
     <footer>
         <div>© 2026 Lucent. All rights reserved.</div>
-        <div class="founders">Akhil Karthikeya (Founder & CEO) • Charish Roshan (Co-Founder & Co-CEO)</div>
+        <div class="founders">Akhil Karthikeya (Founder & CEO) • Charish Roshan (Co-Founder & Co-CEO) • Sharaf Vaibhav (Co-CEO, President of Board & CAIO)</div>
     </footer>
 </body>
 </html>
