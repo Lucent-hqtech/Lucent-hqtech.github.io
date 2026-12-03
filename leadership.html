@@ -51,25 +51,28 @@
             margin-bottom: 0.75rem; display: inline-block;
         }
         h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; margin-bottom: 1rem; color: var(--text-main); }
-        .page-desc { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; max-width: 760px; }
+        .page-desc { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; max-width: 780px; }
 
         .section-block { margin-bottom: 4rem; }
         h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-main); }
 
-        .grid-leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+        .grid-founders { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .grid-execs { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
+
         .leader-card {
-            background: var(--surface); border: 1px solid var(--border-color); padding: 2.5rem;
-            border-radius: 10px; box-shadow: var(--shadow-sm);
+            background: var(--surface); border: 1px solid var(--border-color); padding: 2.25rem;
+            border-radius: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
         }
-        .leader-name { font-size: 1.45rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
+        .leader-card.founder-tier { border-top: 3px solid var(--accent-primary); }
+        .leader-name { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
         .role {
-            font-size: 0.85rem; color: var(--accent-primary); margin-bottom: 1.25rem;
+            font-size: 0.82rem; color: var(--accent-primary); margin-bottom: 1.15rem;
             font-family: 'JetBrains Mono', monospace; font-weight: 500;
         }
-        .spec-text { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.5rem; }
-        .mandate-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 1.15rem; }
+        .spec-text { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.35rem; }
+        .mandate-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 1rem; }
         .mandate-list li {
-            font-size: 0.88rem; color: var(--text-muted); padding: 0.35rem 0;
+            font-size: 0.85rem; color: var(--text-muted); padding: 0.3rem 0;
         }
         .mandate-list li strong { color: var(--text-main); font-weight: 600; }
 
@@ -111,32 +114,110 @@
         <span class="eyebrow">// Institutional Governance</span>
         <h1>Executive Leadership</h1>
         <p class="page-desc">
-            Lucent is governed by mutual executive authority and co-founder parity, ensuring technical rigor and strategic execution remain aligned across every division.
+            Lucent is led by a seven-member executive committee structured around clear functional accountability, co-founder parity, and disciplined institutional oversight.
         </p>
 
         <section class="section-block">
-            <div class="grid-leaders">
-                <div class="leader-card">
-                    <div class="leader-name">Akhil Karthikeya</div>
-                    <div class="role">// Founder & Chief Executive Officer</div>
-                    <p class="spec-text">
-                        Directs Lucent’s overarching institutional vision, foundational system architecture, and core engineering standards. Responsible for long-term technological roadmaps and product integrity.
-                    </p>
+            <h2>Founders & Chief Executives</h2>
+            <div class="grid-founders">
+                <div class="leader-card founder-tier">
+                    <div>
+                        <div class="leader-name">Akhil Karthikeya</div>
+                        <div class="role">// Founder & Chief Executive Officer (CEO)</div>
+                        <p class="spec-text">
+                            Directs Lucent’s overarching institutional vision, foundational system architecture, and core engineering standards. Responsible for long-term technological roadmaps and product integrity.
+                        </p>
+                    </div>
                     <ul class="mandate-list">
                         <li><strong>Core Focus:</strong> Institutional Strategy & Systems Architecture</li>
-                        <li><strong>Oversight:</strong> Core Engineering, Security Enclaves & R&D</li>
+                        <li><strong>Oversight:</strong> Core Engineering & Technical Standards</li>
+                    </ul>
+                </div>
+
+                <div class="leader-card founder-tier">
+                    <div>
+                        <div class="leader-name">Charish Roshan</div>
+                        <div class="role">// Co-Founder & Co-Chief Executive Officer (Co-CEO)</div>
+                        <p class="spec-text">
+                            Leads executive alignment, organizational scaling, and strategic enterprise partnerships. Ensures institutional discipline, delivery precision, and sustainable expansion.
+                        </p>
+                    </div>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Executive Strategy & Enterprise Growth</li>
+                        <li><strong>Oversight:</strong> Strategic Partnerships & Institutional Delivery</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Board & Executive Committee</h2>
+            <div class="grid-execs">
+                <div class="leader-card">
+                    <div>
+                        <div class="leader-name">Sharaf Vaibhav</div>
+                        <div class="role">// President of the Board of Directors & CAIO</div>
+                        <p class="spec-text">
+                            Chairs the Board of Directors to ensure sound corporate governance while spearheading Lucent’s artificial intelligence architecture, autonomous systems, and intelligent automation strategy.
+                        </p>
+                    </div>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Board Governance & AI Systems Strategy</li>
+                        <li><strong>Oversight:</strong> Board of Directors & AI Engineering</li>
                     </ul>
                 </div>
 
                 <div class="leader-card">
-                    <div class="leader-name">Charish Roshan</div>
-                    <div class="role">// Co-Founder & Co-Chief Executive Officer</div>
-                    <p class="spec-text">
-                        Leads executive operations, organizational scaling, and strategic enterprise partnerships. Ensures operational discipline, delivery precision, and sustainable institutional expansion.
-                    </p>
+                    <div>
+                        <div class="leader-name">Ritvik Purra</div>
+                        <div class="role">// President & Chief Research Officer (CRO)</div>
+                        <p class="spec-text">
+                            Serves as President and leads Lucent’s applied research division, advancing next-generation distributed computing, formal verification methods, and experimental prototypes.
+                        </p>
+                    </div>
                     <ul class="mandate-list">
-                        <li><strong>Core Focus:</strong> Executive Operations & Strategic Growth</li>
-                        <li><strong>Oversight:</strong> Enterprise Partnerships, Governance & Delivery</li>
+                        <li><strong>Core Focus:</strong> Executive Leadership & Applied R&D</li>
+                        <li><strong>Oversight:</strong> Research Labs & Emerging Technologies</li>
+                    </ul>
+                </div>
+
+                <div class="leader-card">
+                    <div>
+                        <div class="leader-name">Snehith Reddy</div>
+                        <div class="role">// Vice President & Chief Operating Officer (COO)</div>
+                        <p class="spec-text">
+                            Serves as Vice President and directs day-to-day internal operations, cross-functional execution, and resource allocation to keep engineering and delivery workflows running at peak efficiency.
+                        </p>
+                    </div>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Operational Execution & Organizational Flow</li>
+                        <li><strong>Oversight:</strong> Internal Operations & Program Management</li>
+                    </ul>
+                </div>
+
+                <div class="leader-card">
+                    <div>
+                        <div class="leader-name">Sidharth Chalmal</div>
+                        <div class="role">// Managing Director (MD)</div>
+                        <p class="spec-text">
+                            Oversees institutional division performance, client deployment execution, and cross-regional management to translate executive strategy into measurable operational outcomes.
+                        </p>
+                    </div>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Divisional Management & Execution</li>
+                        <li><strong>Oversight:</strong> Enterprise Deployments & Business Units</li>
+                    </ul>
+                </div>
+
+                <div class="leader-card">
+                    <div>
+                        <div class="leader-name">Yog Naitam</div>
+                        <div class="role">// Chief Financial Officer (CFO)</div>
+                        <p class="spec-text">
+                            Governs capital allocation, financial planning, risk management, and fiscal reporting to ensure long-term institutional solvency and disciplined R&D investment.
+                        </p>
+                    </div>
+                    <ul class="mandate-list">
+                        <li><strong>Core Focus:</strong> Capital Strategy & Financial Governance</li>
+                        <li><strong>Oversight:</strong> Treasury, Budgeting & Fiscal Compliance</li>
                     </ul>
                 </div>
             </div>
@@ -146,10 +227,10 @@
             <h2>Governance Principles</h2>
             <div class="gov-grid">
                 <div class="gov-card">
-                    <div class="gov-tag">01 / Co-Founder Parity</div>
-                    <h3>Unified Strategic Direction</h3>
+                    <div class="gov-tag">01 / Unified Authority</div>
+                    <h3>Coordinated Executive Alignment</h3>
                     <p>
-                        Major architectural, financial, and institutional commitments are jointly ratified, preventing single-point decision bottlenecks and maintaining long-term continuity.
+                        Board oversight, co-CEO leadership, and presidential direction operate in lockstep, ensuring strategic clarity across engineering, research, finance, and operations.
                     </p>
                 </div>
                 <div class="gov-card">
@@ -163,7 +244,7 @@
                     <div class="gov-tag">03 / Institutional Stewardship</div>
                     <h3>Disciplined Execution</h3>
                     <p>
-                        Lucent operates with lean overhead, clear lines of ownership, and transparent internal documentation across all technical and operational teams.
+                        Lucent operates with clear lines of ownership, fiscal discipline, and transparent internal documentation across every division.
                     </p>
                 </div>
             </div>
@@ -172,7 +253,7 @@
 
     <footer>
         <div>© 2026 Lucent. All rights reserved.</div>
-        <div class="founders">Akhil Karthikeya (Founder and CEO) • Charish Roshan (Co-Founder and Co-CEO)</div>
+        <div class="founders">Akhil Karthikeya (Founder & CEO) • Charish Roshan (Co-Founder & Co-CEO)</div>
     </footer>
 </body>
 </html>
