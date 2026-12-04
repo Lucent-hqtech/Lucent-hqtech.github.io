@@ -51,50 +51,28 @@
             margin-bottom: 0.75rem; display: inline-block;
         }
         h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; margin-bottom: 1rem; color: var(--text-main); }
-        .page-desc { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; max-width: 760px; }
+        .page-desc { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.1rem; max-width: 780px; }
 
         .section-block { margin-bottom: 4rem; }
         h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-main); }
-
-        .grid-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.75rem; }
-        .spec-card {
+        .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+        .arch-card {
             background: var(--surface); border: 1px solid var(--border-color); padding: 2.25rem;
             border-radius: 10px; box-shadow: var(--shadow-sm);
         }
-        .spec-title { font-size: 0.82rem; font-family: 'JetBrains Mono', monospace; color: var(--accent-primary); margin-bottom: 0.75rem; text-transform: uppercase; font-weight: 500; }
-        .spec-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); }
-        .spec-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
-        .spec-list { list-style: none; border-top: 1px solid var(--border-color); padding-top: 1rem; }
-        .spec-list li {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);
-            padding: 0.35rem 0;
+        .arch-num {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-primary);
+            text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 500;
         }
-        .spec-list li::before { content: "→ "; color: var(--accent-primary); font-weight: 700; }
-
-        /* Stack Layers Table */
-        .stack-container {
-            background: var(--surface); border: 1px solid var(--border-color); border-radius: 10px;
-            overflow: hidden; box-shadow: var(--shadow-sm);
-        }
-        .stack-row {
-            display: grid; grid-template-columns: 220px 1fr; padding: 1.5rem 2rem;
-            border-bottom: 1px solid var(--border-color); align-items: start; gap: 1.5rem;
-        }
-        .stack-row:last-child { border-bottom: none; }
-        .layer-name { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary); text-transform: uppercase; }
-        .layer-detail h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text-main); }
-        .layer-detail p { font-size: 0.92rem; color: var(--text-muted); }
-
-        @media (max-width: 680px) {
-            .stack-row { grid-template-columns: 1fr; gap: 0.5rem; }
-        }
+        .arch-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.85rem; color: var(--text-main); }
+        .arch-card p { color: var(--text-muted); font-size: 0.95rem; }
 
         footer {
             width: 100%; max-width: 1300px; margin: 0 auto; padding: 2.25rem 2rem;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
             border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted);
         }
-        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-amber); font-weight: 500; letter-spacing: 0.03em; }
+        .founders { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent-amber); font-weight: 500; letter-spacing: 0.02em; }
     </style>
 </head>
 <body>
@@ -107,98 +85,48 @@
             <a href="index.html" class="nav-link">Home</a>
             <a href="architecture.html" class="nav-link active">Architecture</a>
             <a href="leadership.html" class="nav-link">Leadership</a>
+            <a href="contact.html" class="nav-link">Contact</a>
         </nav>
     </header>
 
     <main>
-        <span class="eyebrow">// Technical Blueprint & Standards</span>
+        <span class="eyebrow">// Technical Foundations</span>
         <h1>System Architecture</h1>
         <p class="page-desc">
-            A comprehensive breakdown of Lucent’s institutional engineering stack, designed around fault isolation, cryptographic verification, and deterministic throughput.
+            An overview of Lucent's core architectural layers, designed for deterministic state execution, cryptographic isolation, and high-concurrency enterprise workloads.
         </p>
 
         <section class="section-block">
-            <h2>Core Architectural Domains</h2>
-            <div class="grid-specs">
-                <div class="spec-card">
-                    <div class="spec-title">01 / Fault-Tolerant Cores</div>
-                    <h3>Autonomous Resilience</h3>
-                    <p class="spec-text">
-                        Engineered for 99.999% availability using multi-region active-active clusters, automated circuit breaking, and self-healing worker nodes.
+            <h2>Core Architectural Layers</h2>
+            <div class="arch-grid">
+                <div class="arch-card">
+                    <div class="arch-num">Layer 01</div>
+                    <h3>Deterministic Core Runtime</h3>
+                    <p>
+                        Engineered to ensure identical inputs produce identical state outputs across distributed nodes, eliminating non-deterministic race conditions and ensuring auditability.
                     </p>
-                    <ul class="spec-list">
-                        <li>Zero-downtime rolling state migration</li>
-                        <li>Automated anomaly quarantine</li>
-                        <li>Deterministic consensus replication</li>
-                    </ul>
                 </div>
-
-                <div class="spec-card">
-                    <div class="spec-title">02 / Secure Enclaves</div>
-                    <h3>Zero-Trust Data Pipelines</h3>
-                    <p class="spec-text">
-                        Cryptographically isolated execution boundaries ensure sensitive institutional payloads remain encrypted in transit, at rest, and in active memory.
+                <div class="arch-card">
+                    <div class="arch-num">Layer 02</div>
+                    <h3>Zero-Trust Enclave Isolation</h3>
+                    <p>
+                        Service boundaries are cryptographically enforced. Inter-service communication requires mutual TLS authentication and granular capability grants.
                     </p>
-                    <ul class="spec-list">
-                        <li>Mutual TLS (mTLS) service authentication</li>
-                        <li>Hardware-backed key management</li>
-                        <li>Immutable cryptographic audit logs</li>
-                    </ul>
                 </div>
-
-                <div class="spec-card">
-                    <div class="spec-title">03 / High-Throughput Engines</div>
-                    <h3>Parallelized Execution</h3>
-                    <p class="spec-text">
-                        Low-overhead memory allocation and lock-free event pipelines engineered to sustain high-frequency enterprise workloads without tail-latency spikes.
+                <div class="arch-card">
+                    <div class="arch-num">Layer 03</div>
+                    <h3>High-Throughput State Mesh</h3>
+                    <p>
+                        A low-latency routing and synchronization fabric optimized for sub-millisecond internal overhead and fault-tolerant replication across zones.
                     </p>
-                    <ul class="spec-list">
-                        <li>Asynchronous event-driven bus</li>
-                        <li>Sub-2ms inter-service routing</li>
-                        <li>Horizontal auto-partitioning</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-block">
-            <h2>Four-Tier Reference Stack</h2>
-            <div class="stack-container">
-                <div class="stack-row">
-                    <div class="layer-name">Layer 04 // Interface</div>
-                    <div class="layer-detail">
-                        <h4>Deterministic API & Control Gateway</h4>
-                        <p>Strictly typed RPC and REST interfaces with automated schema validation, rate limiting, and fine-grained policy enforcement at the network edge.</p>
-                    </div>
-                </div>
-                <div class="stack-row">
-                    <div class="layer-name">Layer 03 // Compute</div>
-                    <div class="layer-detail">
-                        <h4>Decoupled Domain Microservices</h4>
-                        <p>Stateless execution units organized around bounded business contexts, allowing independent deployment, testing, and scaling.</p>
-                    </div>
-                </div>
-                <div class="stack-row">
-                    <div class="layer-name">Layer 02 // Data</div>
-                    <div class="layer-detail">
-                        <h4>Distributed Storage & Event Ledger</h4>
-                        <p>Command-Query Responsibility Segregation (CQRS) paired with append-only event sourcing for complete temporal traceability and high read/write throughput.</p>
-                    </div>
-                </div>
-                <div class="stack-row">
-                    <div class="layer-name">Layer 01 // Foundation</div>
-                    <div class="layer-detail">
-                        <h4>Hardened Infrastructure & Observability</h4>
-                        <p>Declarative infrastructure-as-code with continuous telemetry, distributed tracing, and automated compliance verification across every node.</p>
-                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <div>© 2026 Lucent. All rights reserved.</div>
-        <div class="founders">Akhil Karthikeya (Founder and CEO) • Charish Roshan (Co-Founder and Co-CEO)</div>
+        <div>&copy; 2026 Lucent. All rights reserved.</div>
+        <div class="founders">Akhil Karthikeya (Founder &amp; CEO) &bull; Charish Roshan (Co-Founder &amp; Co-CEO) &bull; Sidharth Chalmal (Co-CEO)</div>
     </footer>
 </body>
 </html>
